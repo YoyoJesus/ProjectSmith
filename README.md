@@ -50,6 +50,13 @@ root, and use the detected SvelteKit settings. After the initial deployment,
 attach `project.toolsmith.online` in the Vercel project settings and configure
 the DNS record Vercel provides.
 
+## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request, and follow the
+[Code of Conduct](CODE_OF_CONDUCT.md). Automated contributors should follow [AGENTS.md](AGENTS.md).
+
+Report security issues privately through the process in [SECURITY.md](SECURITY.md).
+
 ## Privacy
 
 Project report content is not sent to ProjectSmith servers. Drafts are stored

@@ -9,7 +9,28 @@ permissions:
   contents: read
 
 jobs:
+  commit-messages:
+    name: Commit messages
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out pull request
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+
+      - name: Validate commit messages
+        run: >-
+          node .github/scripts/check-commit-messages.mjs
+          "${{ github.event.pull_request.base.sha }}"
+          "${{ github.event.pull_request.head.sha }}"
+
+      - name: Test repository policy validators
+        run: node --test .github/scripts/check-agent-attribution.test.mjs
+
   verify:
+    name: Test and check
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
