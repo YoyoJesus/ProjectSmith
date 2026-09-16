@@ -1,42 +1,57 @@
-# sv
+# ProjectSmith
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Create polished project report PDFs without fighting with document formatting.
 
-## Creating a project
+ProjectSmith is a privacy-first member of the Toolsmith suite, intended for
+`project.toolsmith.online`. It runs entirely in the browser: report drafts are
+stored in the browser and Typst compiles the finished PDF locally.
 
-If you're seeing this, you've probably already done this step. Congrats!
+## Features
+
+- Final, progress, and student project report structures
+- Guided cover details and executive summary
+- Editable, reorderable, and removable report sections
+- Paragraph and simple bullet-list formatting
+- Editorial, classic, and minimal document styles
+- Custom accent colors
+- Live, typeset document preview
+- Browser-local autosave
+- One-click PDF export
+- Responsive editor for desktop and mobile
+
+## Development
+
+Requirements: Node.js 22 or newer and npm.
 
 ```sh
-# create a new project
-npx sv create my-app
-```
-
-To recreate this project with the same configuration:
-
-```sh
-# recreate this project
-npx sv@0.13.0 create --template minimal --types ts --add prettier vitest="usages:unit" tailwindcss="plugins:none" sveltekit-adapter="adapter:static" --install npm ProjectSmith
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
+npm install
 npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
 ```
 
-## Building
+The first install copies the Typst WebAssembly modules into `static/`. No API
+keys, database, or server process are required.
 
-To create a production version of your app:
+## Verification
 
 ```sh
+npm test
+npm run check
+npm run lint
 npm run build
 ```
 
-You can preview the production build with `npm run preview`.
+## Deployment
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+The app uses SvelteKit's static adapter and produces its deployable output in
+`build/`.
+
+For Vercel, import this repository, keep the repository root as the project
+root, and use the detected SvelteKit settings. After the initial deployment,
+attach `project.toolsmith.online` in the Vercel project settings and configure
+the DNS record Vercel provides.
+
+## Privacy
+
+Project report content is not sent to ProjectSmith servers. Drafts are stored
+in the browser's local storage, and PDF compilation happens in the browser via
+Typst WebAssembly. Clearing site data removes the saved draft.
