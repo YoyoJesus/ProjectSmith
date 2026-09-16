@@ -1,9 +1,16 @@
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vitest/config';
 import { sveltekit } from '@sveltejs/kit/vite';
+import wasm from 'vite-plugin-wasm';
 
 export default defineConfig({
-	plugins: [tailwindcss(), sveltekit()],
+	plugins: [wasm(), tailwindcss(), sveltekit()],
+	optimizeDeps: {
+		exclude: ['@myriaddreamin/typst.ts']
+	},
+	build: {
+		target: 'esnext'
+	},
 	test: {
 		expect: { requireAssertions: true },
 		projects: [
