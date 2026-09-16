@@ -17,10 +17,7 @@
 <header class="bg-white shadow-sm">
 	<div class="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
 		<div class="flex flex-wrap items-center justify-between gap-2">
-			<div class="flex items-baseline gap-3">
-				<h1 class="text-2xl font-bold text-gray-900">ProjectSmith</h1>
-				<span class="text-sm text-gray-500">Saved in this browser</span>
-			</div>
+			<h1 class="text-2xl font-bold text-gray-900">ProjectSmith</h1>
 			<div class="flex items-center gap-3">
 				<div class="flex items-center gap-2" title="How much of the report you have filled in">
 					<span class="text-sm font-medium text-gray-600">{progress}% complete</span>
