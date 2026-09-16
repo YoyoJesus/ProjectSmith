@@ -6,10 +6,10 @@ import wasm from 'vite-plugin-wasm';
 export default defineConfig({
 	plugins: [wasm(), tailwindcss(), sveltekit()],
 	optimizeDeps: {
-		exclude: ['@myriaddreamin/typst.ts']
+		exclude: ['@myriaddreamin/typst.ts'],
 	},
 	build: {
-		target: 'esnext'
+		target: 'esnext',
 	},
 	test: {
 		expect: { requireAssertions: true },
@@ -20,9 +20,9 @@ export default defineConfig({
 					name: 'server',
 					environment: 'node',
 					include: ['src/**/*.{test,spec}.{js,ts}'],
-					exclude: ['src/**/*.svelte.{test,spec}.{js,ts}']
-				}
-			}
-		]
-	}
+					exclude: ['src/**/*.svelte.{test,spec}.{js,ts}'],
+				},
+			},
+		],
+	},
 });

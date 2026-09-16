@@ -16,7 +16,7 @@ export async function initCompiler(): Promise<void> {
 	initPromise = (async () => {
 		try {
 			$typst.setCompilerInitOptions({
-				getModule: () => loadWasm('/typst_ts_web_compiler_bg.wasm')
+				getModule: () => loadWasm('/typst_ts_web_compiler_bg.wasm'),
 			});
 			$typst.setRendererInitOptions({ getModule: () => loadWasm('/typst_ts_renderer_bg.wasm') });
 			await $typst.pdf({ mainContent: '' });

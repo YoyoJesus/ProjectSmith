@@ -61,9 +61,7 @@ ${contentBlocks(section.content)}`;
 export function generateTypst(report: ProjectReport): string {
 	const accent = safeColor(report.accentColor);
 	const style = styleSettings(report.style);
-	const activeSections = report.sections.filter(
-		(section) => section.title.trim() || section.content.trim()
-	);
+	const activeSections = report.sections.filter((section) => section.title.trim() || section.content.trim());
 	const metadata = [report.author, report.organization].filter(Boolean).join(' · ');
 
 	return `#let accent = rgb("${accent}")

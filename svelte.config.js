@@ -11,9 +11,9 @@ const config = {
 			const isExternalLibrary = pathSegments.includes('node_modules');
 
 			return isExternalLibrary ? undefined : true;
-		}
+		},
 	},
-	kit: { adapter: adapter() }
+	kit: { adapter: adapter() },
 };
 
 export default config;
