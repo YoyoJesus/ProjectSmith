@@ -22,6 +22,9 @@ export interface ProjectReport {
 	sections: ReportSection[];
 }
 
+export const MAX_SECTIONS = 30;
+export const DEFAULT_ACCENT = '315C4C';
+
 const sectionSets: Record<ReportKind, Array<[string, string]>> = {
 	final: [
 		['Project overview', 'Describe the project, the problem it addressed, and its intended outcome.'],
@@ -56,6 +59,17 @@ export function makeSections(kind: ReportKind): ReportSection[] {
 	}));
 }
 
+/** True when the sections are still the untouched defaults for this kind of report. */
+export function sectionsAreTemplate(sections: ReportSection[], kind: ReportKind): boolean {
+	const template = makeSections(kind);
+	return (
+		sections.length === template.length &&
+		sections.every(
+			(section, index) => section.title === template[index].title && section.content === template[index].content,
+		)
+	);
+}
+
 export function createReport(kind: ReportKind = 'final'): ProjectReport {
 	return {
 		title: kind === 'progress' ? 'Project Progress Report' : 'Project Report',
@@ -67,13 +81,52 @@ export function createReport(kind: ReportKind = 'final'): ProjectReport {
 		status: kind === 'progress' ? 'In progress' : 'Final',
 		reportKind: kind,
 		style: 'editorial',
-		accentColor: '315C4C',
+		accentColor: DEFAULT_ACCENT,
 		executiveSummary:
 			'Summarize the project purpose, the work completed, the most important result, and the recommended next step.',
 		sections: makeSections(kind),
 	};
 }
 
-export function cloneReport(report: ProjectReport): ProjectReport {
-	return { ...report, sections: report.sections.map((section) => ({ ...section })) };
+const reportKinds: readonly ReportKind[] = ['final', 'progress', 'student'];
+const reportStyles: readonly ReportStyle[] = ['editorial', 'classic', 'minimal'];
+
+function text(value: unknown, fallback: string, max: number): string {
+	return typeof value === 'string' ? value.slice(0, max) : fallback;
+}
+
+/** Rebuilds a report from untrusted saved data, keeping valid fields and falling back for the rest. */
+export function sanitizeReport(value: unknown): ProjectReport {
+	if (!value || typeof value !== 'object') return createReport();
+	const input = value as Record<string, unknown>;
+	const kind = reportKinds.includes(input.reportKind as ReportKind) ? (input.reportKind as ReportKind) : 'final';
+	const base = createReport(kind);
+	const sections = Array.isArray(input.sections)
+		? input.sections
+				.filter((section): section is Record<string, unknown> => !!section && typeof section === 'object')
+				.slice(0, MAX_SECTIONS)
+				.map((section, index) => ({
+					id: text(section.id, '', 100) || `saved-${index + 1}`,
+					title: text(section.title, '', 120),
+					content: text(section.content, '', 8000),
+				}))
+		: [];
+
+	return {
+		title: text(input.title, base.title, 100),
+		subtitle: text(input.subtitle, base.subtitle, 180),
+		projectName: text(input.projectName, base.projectName, 120),
+		author: text(input.author, base.author, 100),
+		organization: text(input.organization, base.organization, 120),
+		date: text(input.date, base.date, 40),
+		status: text(input.status, base.status, 50),
+		reportKind: kind,
+		style: reportStyles.includes(input.style as ReportStyle) ? (input.style as ReportStyle) : base.style,
+		accentColor:
+			typeof input.accentColor === 'string' && /^[0-9a-f]{6}$/i.test(input.accentColor)
+				? input.accentColor
+				: base.accentColor,
+		executiveSummary: text(input.executiveSummary, base.executiveSummary, 3000),
+		sections: sections.length > 0 ? sections : base.sections,
+	};
 }
