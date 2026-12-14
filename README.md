@@ -9,15 +9,13 @@ stored in the browser and Typst compiles the finished PDF locally.
 ## Features
 
 - Final, progress, and student project report structures
-- Guided cover details and executive summary
+- Tabbed editor for details, summary, sections, and style
 - Editable, reorderable, and removable report sections
 - Paragraph and simple bullet-list formatting
-- Editorial, classic, and minimal document styles
-- Custom accent colors
-- Live, typeset document preview
-- Browser-local autosave
-- One-click PDF export
-- Responsive editor for desktop and mobile
+- Editorial, classic, and minimal document styles with a custom accent color
+- Live paginated preview with zoom and fullscreen, plus a Typst code view
+- PDF and Typst source downloads
+- Browser-local autosave with a delete-saved-data control
 
 ## Development
 
@@ -60,5 +58,6 @@ Report security issues privately through the process in [SECURITY.md](SECURITY.m
 ## Privacy
 
 Project report content is not sent to ProjectSmith servers. Drafts are stored
-in the browser's local storage, and PDF compilation happens in the browser via
-Typst WebAssembly. Clearing site data removes the saved draft.
+in the browser's local storage under `projectsmith-report-v1`, and PDF
+compilation happens in the browser via Typst WebAssembly. Use **More > Delete
+saved data** or clear site data to remove the saved draft.
