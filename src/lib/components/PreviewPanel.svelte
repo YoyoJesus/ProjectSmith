@@ -1,52 +1,121 @@
 <script lang="ts">
+	import { tick } from 'svelte';
+	import type { CompiledPreview } from '$lib/pdf-compiler';
+	import PaginatedPreview from './PaginatedPreview.svelte';
+	import type { PreviewZoom } from '$lib/preview-zoom';
+
 	let {
-		previewSvg,
-		previewStatus,
-		previewError,
+		showCode,
+		typstCode,
+		preview,
+		isPreviewLoading,
+		documentLabel,
+		note = '',
+		emptyMessage = 'Preview will appear here',
 	}: {
-		previewSvg: string;
-		previewStatus: 'loading' | 'ready' | 'error';
-		previewError: string;
+		showCode: boolean;
+		typstCode: string;
+		preview: CompiledPreview | null;
+		isPreviewLoading: boolean;
+		documentLabel: string;
+		note?: string;
+		emptyMessage?: string;
 	} = $props();
+
+	let copied = $state(false);
+	let pageIndex = $state(0);
+	let zoom = $state<PreviewZoom>('page');
+	let fullscreenOpen = $state(false);
+	let fullscreenDialog: HTMLDialogElement;
+	const componentId = $props.id();
+	const fullscreenTitleId = `${componentId}-fullscreen-title`;
+	let copiedTimer: ReturnType<typeof setTimeout> | undefined;
+
+	async function openFullscreen() {
+		fullscreenOpen = true;
+		await tick();
+		fullscreenDialog.showModal();
+	}
+
+	$effect(() => {
+		if (showCode) fullscreenDialog?.close();
+	});
+
+	$effect(() => {
+		if (!fullscreenOpen) return;
+		const previousOverflow = document.body.style.overflow;
+		document.body.style.overflow = 'hidden';
+		return () => {
+			document.body.style.overflow = previousOverflow;
+		};
+	});
+
+	async function copyToClipboard() {
+		await navigator.clipboard.writeText(typstCode);
+		copied = true;
+		clearTimeout(copiedTimer);
+		copiedTimer = setTimeout(() => (copied = false), 1500);
+	}
 </script>
 
 <div
 	class="flex h-[calc(100vh-10rem)] flex-col items-center overflow-hidden rounded-lg bg-gray-500 p-4 shadow lg:h-full"
 >
 	<h2 class="mb-4 text-lg font-semibold text-white">
-		Report Preview{previewStatus === 'loading' ? ' · Updating' : ''}
+		{showCode
+			? 'Typst Code'
+			: `${documentLabel} Preview${preview ? ` · ${preview.pages.length} ${preview.pages.length === 1 ? 'page' : 'pages'}` : ''}`}
 	</h2>
+	{#if note && !showCode}
+		<p class="-mt-3 mb-3 text-sm text-gray-200">{note}</p>
+	{/if}
 
-	<div class="relative flex min-h-0 w-full flex-1 justify-center">
-		{#if previewStatus === 'error'}
-			<div class="flex h-full items-center justify-center px-6 text-center" role="alert">
-				<div>
-					<p class="font-semibold text-white">Preview unavailable</p>
-					<p class="mt-1 text-sm text-gray-200">{previewError}</p>
+	{#if showCode}
+		<div class="relative min-h-0 w-full flex-1">
+			<button class="secondary absolute top-2 right-2 text-xs" onclick={copyToClipboard}>
+				{copied ? 'Copied' : 'Copy'}
+			</button>
+			<pre class="h-full w-full overflow-auto rounded-lg bg-gray-900 p-4 text-xs text-gray-100"><code>{typstCode}</code
+				></pre>
+		</div>
+	{:else}
+		<div class="flex min-h-0 w-full flex-1 justify-center">
+			{#if isPreviewLoading && !preview}
+				<div class="flex h-full items-center justify-center text-gray-400">
+					<span>Compiling preview...</span>
 				</div>
-			</div>
-		{:else if previewSvg}
-			<div
-				class="preview-document w-full overflow-auto transition-opacity"
-				class:opacity-70={previewStatus === 'loading'}
-			>
-				{@html previewSvg}
-			</div>
-		{:else}
-			<div class="flex h-full items-center justify-center text-gray-200">
-				<span>Compiling preview...</span>
-			</div>
-		{/if}
-	</div>
+			{:else if preview}
+				<PaginatedPreview {preview} {documentLabel} bind:pageIndex bind:zoom onexpand={openFullscreen} />
+			{:else}
+				<div class="flex h-full items-center justify-center text-gray-400">
+					<span>{emptyMessage}</span>
+				</div>
+			{/if}
+		</div>
+	{/if}
 </div>
 
-<style>
-	.preview-document :global(svg) {
-		display: block;
-		width: 100%;
-		height: auto;
-		margin: 0 auto 1rem;
-		background: white;
-		box-shadow: 0 8px 25px rgba(35, 40, 37, 0.14);
-	}
-</style>
+<dialog
+	bind:this={fullscreenDialog}
+	aria-labelledby={fullscreenTitleId}
+	class="m-auto h-[calc(100dvh-2rem)] max-h-none w-[calc(100vw-2rem)] max-w-none rounded-lg border-0 bg-gray-500 p-4 shadow-xl backdrop:bg-black/60"
+	onclose={() => (fullscreenOpen = false)}
+>
+	{#if fullscreenOpen}
+		<div class="flex h-full min-h-0 flex-col gap-4">
+			<div class="flex items-center justify-between gap-3">
+				<h2 id={fullscreenTitleId} class="text-lg font-semibold text-white">{documentLabel} Preview</h2>
+				<button type="button" class="secondary" onclick={() => fullscreenDialog.close()}>
+					Close fullscreen preview
+				</button>
+			</div>
+			<div class="min-h-0 flex-1">
+				{#if preview}
+					<PaginatedPreview {preview} {documentLabel} bind:pageIndex bind:zoom expanded />
+				{:else}
+					<p class="text-center text-white">{isPreviewLoading ? 'Compiling preview...' : emptyMessage}</p>
+				{/if}
+			</div>
+		</div>
+	{/if}
+</dialog>
