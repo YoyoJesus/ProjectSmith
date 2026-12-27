@@ -97,7 +97,7 @@ describe('generateTypst', () => {
 		expect(source.match(/#heading\(level: 1\)\[/g)).toHaveLength(1);
 	});
 
-	it('only uses fonts bundled with the compiler so nothing is fetched at render time', () => {
+	it('only uses fonts hosted in static/fonts', () => {
 		for (const style of ['editorial', 'classic', 'minimal'] as const) {
 			const report = createReport('final');
 			report.style = style;

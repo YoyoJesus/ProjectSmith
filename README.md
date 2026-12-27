@@ -29,6 +29,9 @@ npm run dev
 The first install copies the Typst WebAssembly modules into `static/`. No API
 keys, database, or server process are required.
 
+The fonts in `static/fonts/` are unmodified copies from typst-assets v0.13.1,
+under the licenses in [static/fonts/LICENSE.txt](static/fonts/LICENSE.txt).
+
 ## Verification
 
 ```sh

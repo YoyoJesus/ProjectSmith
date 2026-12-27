@@ -1,4 +1,5 @@
 import { TypstSnippet } from '@myriaddreamin/typst.ts/dist/esm/contrib/snippet.mjs';
+import type { LoadRemoteAssetsOptions } from '@myriaddreamin/typst.ts/dist/esm/options.init.mjs';
 import { downloadBlob } from './browser-download';
 
 export interface PreviewPage {
@@ -31,7 +32,10 @@ async function loadWasm(path: string): Promise<ArrayBuffer> {
 	return response.arrayBuffer();
 }
 
-// Reports only use fonts bundled with the compiler, so one compiler serves every style.
+// typst.ts downloads its default fonts from a CDN unless told where to find them.
+export const fontAssets: LoadRemoteAssetsOptions = { assets: ['text'], assetUrlPrefix: '/fonts/' };
+
+// Reports only use the fonts in static/fonts, so one compiler serves every style.
 let compiler: Promise<TypstSnippet> | null = null;
 
 function getCompiler(): Promise<TypstSnippet> {
@@ -40,6 +44,7 @@ function getCompiler(): Promise<TypstSnippet> {
 		const snippet = new TypstSnippet();
 		snippet.setCompilerInitOptions({ getModule: () => loadWasm('/typst_ts_web_compiler_bg.wasm') });
 		snippet.setRendererInitOptions({ getModule: () => loadWasm('/typst_ts_renderer_bg.wasm') });
+		snippet.use(TypstSnippet.preloadFontAssets(fontAssets));
 		await snippet.pdf({ mainContent: '' });
 		return snippet;
 	})();
