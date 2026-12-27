@@ -33,6 +33,10 @@ keys, database, or server process are required.
 The fonts in `static/fonts/` are unmodified copies from typst-assets v0.13.1,
 under the licenses in [static/fonts/LICENSE.txt](static/fonts/LICENSE.txt).
 
+Fonts download only when a report needs them. After changing the fonts or
+typst.ts, regenerate `src/lib/font-info.json` with
+`npx vitest --run -u src/lib/pdf-compiler.wasm.test.ts`.
+
 ## Verification
 
 ```sh

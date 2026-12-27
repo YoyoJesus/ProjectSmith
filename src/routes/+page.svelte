@@ -26,11 +26,13 @@
 	let isCompiling = $state(false);
 	let compileError = $state<string | null>(null);
 	let preview = $state<CompiledPreview | null>(null);
-	let isPreviewLoading = $state(false);
+	let isPreviewLoading = $state(true);
 	let clearDataOpen = $state(false);
 	let starToastOpen = $state(false);
 	let starPromptSeen = true;
 	let loaded = false;
+	// The prerendered form ignores input until the saved draft has replaced it, so no typing is lost.
+	let ready = $state(false);
 
 	let typstCode = $derived(generateTypst(report));
 	let tabs = $derived([
@@ -62,6 +64,7 @@
 		report = loadReport(window.localStorage);
 		starPromptSeen = hasSeenStarPrompt(window.localStorage);
 		loaded = true;
+		ready = true;
 		initCompiler().catch((error) => {
 			console.error(error);
 			compileError = 'The Typst compiler could not load. Check your connection and reload the page.';
@@ -150,7 +153,7 @@
 	the leftover space and the two panels scroll inside it. Below lg the panels stack,
 	so the page scrolls normally there.
 -->
-<div class="flex min-h-screen flex-col bg-gray-100 lg:h-screen lg:overflow-hidden">
+<div class="flex min-h-screen flex-col bg-gray-100 lg:h-screen lg:overflow-hidden" inert={!ready}>
 	<AppHeader
 		bind:showCode
 		{isCompiling}
