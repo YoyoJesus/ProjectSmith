@@ -53,7 +53,7 @@ export function summaryLabel(kind: ReportKind): string {
 }
 
 interface StyleSettings {
-	/** Only fonts bundled with the Typst WebAssembly compiler, so nothing is fetched at render time. */
+	/** Only fonts hosted in static/fonts, so nothing is fetched from another site. */
 	font: string;
 	headingFont: string;
 	/** Accent-coloured headings, or black for the more traditional variants. */
