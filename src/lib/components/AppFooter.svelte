@@ -68,9 +68,10 @@
 					</svg>
 					Contribute on GitHub
 				</a>
+				<!-- The important utilities override the global button padding and radius in app.css. -->
 				<button
 					type="button"
-					class="inline-flex shrink-0 items-center gap-1 rounded-full border border-gray-200 bg-white px-2.5 py-1 text-[11px] font-medium text-gray-600 hover:border-gray-300 hover:bg-gray-50 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+					class="inline-flex shrink-0 items-center gap-1 rounded-full! border border-gray-200 bg-white px-2.5! py-1! text-[11px] font-medium text-gray-600 hover:border-gray-300 hover:bg-gray-50 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
 					onclick={hide}
 				>
 					<svg
