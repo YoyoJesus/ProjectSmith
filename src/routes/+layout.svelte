@@ -1,13 +1,11 @@
 <script lang="ts">
 	import '../app.css';
-	import favicon from '$lib/assets/favicon.svg';
 	import MobileWarning from '$lib/components/MobileWarning.svelte';
 
 	let { children } = $props();
 </script>
 
 <svelte:head>
-	<link rel="icon" href={favicon} />
 	<title>ProjectSmith | Forge a polished project report</title>
 	<meta name="application-name" content="ProjectSmith" />
 	<meta
