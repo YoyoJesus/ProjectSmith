@@ -9,6 +9,7 @@ stored in the browser and Typst compiles the finished PDF locally.
 ## Features
 
 - Final, progress, and student project report structures
+- New reports default to today's date in your local time zone.
 - Tabbed editor for details, summary, sections, and style
 - Editable, reorderable, and removable report sections
 - Paragraph and simple bullet-list formatting

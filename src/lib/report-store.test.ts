@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { createReport, MAX_SECTIONS, sanitizeReport, sectionsAreTemplate } from './report';
 import { loadReport, REPORT_STORAGE_KEY, saveReport } from './report-store';
 
@@ -15,9 +15,26 @@ describe('report storage', () => {
 		const storage = memoryStorage();
 		const report = createReport('progress');
 		report.projectName = 'Sample Project';
+		report.date = '2025-08-09';
 		saveReport(storage, report);
 		expect(storage.getItem(REPORT_STORAGE_KEY)).not.toBeNull();
 		expect(loadReport(storage)).toEqual(report);
+	});
+
+	it.each([
+		['America/New_York', '2026-12-27T03:46:32Z', '2026-12-26'],
+		['Asia/Tokyo', '2026-12-26T17:15:00Z', '2026-12-27'],
+	])('defaults a new report to the local date in %s', (zone, instant, localDate) => {
+		vi.stubEnv('TZ', zone);
+		vi.useFakeTimers();
+		try {
+			vi.setSystemTime(new Date(instant));
+			expect(createReport().date).toBe(localDate);
+			expect(loadReport(memoryStorage()).date).toBe(localDate);
+		} finally {
+			vi.useRealTimers();
+			vi.unstubAllEnvs();
+		}
 	});
 
 	it('falls back to a new report for missing or corrupt data', () => {
