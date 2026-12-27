@@ -71,13 +71,19 @@ export function sectionsAreTemplate(sections: ReportSection[], kind: ReportKind)
 }
 
 export function createReport(kind: ReportKind = 'final'): ProjectReport {
+	const today = new Date();
+	const date = [
+		String(today.getFullYear()).padStart(4, '0'),
+		String(today.getMonth() + 1).padStart(2, '0'),
+		String(today.getDate()).padStart(2, '0'),
+	].join('-');
 	return {
 		title: kind === 'progress' ? 'Project Progress Report' : 'Project Report',
 		subtitle: kind === 'student' ? 'Course or department' : 'A concise description of the report',
 		projectName: 'Project name',
 		author: 'Your name',
 		organization: 'Organization',
-		date: new Date().toISOString().slice(0, 10),
+		date,
 		status: kind === 'progress' ? 'In progress' : 'Final',
 		reportKind: kind,
 		style: 'editorial',
