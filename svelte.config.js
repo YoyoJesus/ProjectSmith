@@ -13,7 +13,7 @@ const config = {
 			return isExternalLibrary ? undefined : true;
 		},
 	},
-	kit: { adapter: adapter() },
+	kit: { adapter: adapter(), inlineStyleThreshold: 32768 },
 };
 
 export default config;
