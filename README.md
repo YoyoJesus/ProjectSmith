@@ -15,7 +15,7 @@ stored in the browser and Typst compiles the finished PDF locally.
 - Paragraph and simple bullet-list formatting
 - Editorial, classic, and minimal document styles with a custom accent color
 - Live paginated preview with zoom and fullscreen, plus a Typst code view
-- PDF and Typst source downloads
+- PDF and Typst downloads preserve accented letters and non-Latin scripts in filenames.
 - Browser-local autosave with a delete-saved-data control
 
 ## Development

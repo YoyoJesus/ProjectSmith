@@ -13,6 +13,7 @@
 	import { compileToPdf, compileToPreview, downloadPdf, initCompiler, type CompiledPreview } from '$lib/pdf-compiler';
 	import { createPreviewScheduler } from '$lib/preview-scheduler';
 	import { downloadBlob } from '$lib/browser-download';
+	import { reportFilename } from '$lib/report-filename';
 	import { footerStore } from '$lib/footer-store';
 	import { loadReport, saveReport } from '$lib/report-store';
 	import { OWNED_LOCAL_STORAGE_KEYS, removeOwnedStorageKeys } from '$lib/clear-browser-data';
@@ -94,20 +95,12 @@
 		starToastOpen = true;
 	}
 
-	function fileName(extension: string): string {
-		const stem =
-			report.projectName
-				.toLowerCase()
-				.replace(/[^a-z0-9]+/g, '-')
-				.replace(/^-|-$/g, '') || 'project';
-		return `${stem}-report.${extension}`;
-	}
-
 	async function downloadPdfFile() {
 		isCompiling = true;
 		compileError = null;
 		try {
-			downloadPdf(await compileToPdf(typstCode), fileName('pdf'));
+			const filename = reportFilename(report.projectName, 'pdf');
+			downloadPdf(await compileToPdf(typstCode), filename);
 			showStarPrompt();
 		} catch (error) {
 			console.error('PDF compilation failed:', error);
@@ -118,7 +111,8 @@
 	}
 
 	function downloadTypstFile() {
-		downloadBlob(new Blob([typstCode], { type: 'text/plain;charset=utf-8' }), fileName('typ'));
+		const source = new Blob([typstCode], { type: 'text/plain;charset=utf-8' });
+		downloadBlob(source, reportFilename(report.projectName, 'typ'));
 	}
 
 	function clearBrowserData(): string | null {
