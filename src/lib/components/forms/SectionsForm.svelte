@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { tick } from 'svelte';
-	import { MAX_SECTIONS, type ProjectReport } from '$lib/report';
+	import { MAX_SECTIONS, removeReportSection, type ProjectReport } from '$lib/report';
 	import MoveControls from '../MoveControls.svelte';
 
 	let { report = $bindable() }: { report: ProjectReport } = $props();
@@ -14,9 +14,11 @@
 		document.getElementById(`${uid}-title-${id}`)?.focus();
 	}
 
-	function removeSection(index: number) {
-		if (report.sections.length === 1) return;
-		report.sections.splice(index, 1);
+	async function removeSection(index: number) {
+		const neighbor = removeReportSection(report.sections, index);
+		if (!neighbor) return;
+		await tick();
+		document.getElementById(`${uid}-title-${neighbor.id}`)?.focus();
 	}
 
 	function moveSection(index: number, direction: -1 | 1) {
