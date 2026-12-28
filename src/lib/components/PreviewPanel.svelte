@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { tick } from 'svelte';
+	import { createCopyFeedback, type CopyState } from '$lib/copy-feedback';
 	import type { CompiledPreview } from '$lib/pdf-compiler';
 	import PaginatedPreview from './PaginatedPreview.svelte';
 	import type { PreviewZoom } from '$lib/preview-zoom';
@@ -23,17 +24,25 @@
 	} = $props();
 
 	let copied = $state(false);
-	let copyResult = $state<'success' | 'failure' | null>(null);
-	let copying = $state(false);
+	let copyState = $state<CopyState>('idle');
 	let pageIndex = $state(0);
 	let zoom = $state<PreviewZoom>('page');
 	let fullscreenOpen = $state(false);
 	let fullscreenDialog: HTMLDialogElement;
 	const componentId = $props.id();
 	const fullscreenTitleId = `${componentId}-fullscreen-title`;
-	let copiedTimer: ReturnType<typeof setTimeout> | undefined;
+	const feedback = createCopyFeedback((state) => (copyState = state));
 
-	$effect(() => () => clearTimeout(copiedTimer));
+	$effect(() => {
+		if (showCode) return feedback.reset;
+	});
+
+	$effect(() => {
+		copied = copyState === 'success';
+		if (copyState !== 'success') return;
+		const timer = setTimeout(() => (copied = false), 1500);
+		return () => clearTimeout(timer);
+	});
 
 	async function openFullscreen() {
 		fullscreenOpen = true;
@@ -53,29 +62,6 @@
 			document.body.style.overflow = previousOverflow;
 		};
 	});
-
-	async function copyToClipboard() {
-		if (copying) return;
-		copying = true;
-		copied = false;
-		copyResult = null;
-		clearTimeout(copiedTimer);
-		try {
-			const clipboard = navigator.clipboard;
-			if (!clipboard) {
-				copyResult = 'failure';
-				return;
-			}
-			await clipboard.writeText(typstCode);
-			copied = true;
-			copyResult = 'success';
-			copiedTimer = setTimeout(() => (copied = false), 1500);
-		} catch {
-			copyResult = 'failure';
-		} finally {
-			copying = false;
-		}
-	}
 </script>
 
 <div
@@ -92,16 +78,20 @@
 
 	{#if showCode}
 		<div class="relative min-h-0 w-full flex-1">
-			<button class="secondary absolute top-2 right-2 text-xs" onclick={copyToClipboard} aria-disabled={copying}>
+			<button
+				class="secondary absolute top-2 right-2 text-xs"
+				onclick={() => feedback.copy(typstCode)}
+				aria-disabled={copyState === 'copying'}
+			>
 				{copied ? 'Copied' : 'Copy'}
 			</button>
 			<pre class="h-full w-full overflow-auto rounded-lg bg-gray-900 p-4 text-xs text-gray-100"><code>{typstCode}</code
 				></pre>
 		</div>
-		<p class={copyResult === 'failure' ? 'mt-2 w-full text-sm text-white' : 'sr-only'} role="status">
-			{#if copyResult === 'failure'}
+		<p class={copyState === 'failure' ? 'mt-2 w-full text-sm text-white' : 'sr-only'} role="status">
+			{#if copyState === 'failure'}
 				Could not copy the Typst code. Select and copy it manually.
-			{:else if copyResult === 'success'}
+			{:else if copyState === 'success'}
 				Typst code copied to the clipboard.
 			{/if}
 		</p>
