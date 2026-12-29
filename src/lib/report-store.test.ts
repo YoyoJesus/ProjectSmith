@@ -16,7 +16,7 @@ describe('report storage', () => {
 		const report = createReport('progress');
 		report.projectName = 'Sample Project';
 		report.date = '2025-08-09';
-		saveReport(storage, report);
+		expect(saveReport(storage, report)).toBe(true);
 		expect(storage.getItem(REPORT_STORAGE_KEY)).not.toBeNull();
 		expect(loadReport(storage)).toEqual(report);
 	});
@@ -53,7 +53,8 @@ describe('report storage', () => {
 			},
 		};
 		expect(loadReport(blocked).reportKind).toBe('final');
-		expect(() => saveReport(blocked, createReport())).not.toThrow();
+		expect(saveReport(blocked, createReport())).toBe(false);
+		expect(saveReport(undefined, createReport())).toBe(false);
 	});
 });
 

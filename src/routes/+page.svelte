@@ -28,6 +28,7 @@
 	let preview = $state<CompiledPreview | null>(null);
 	let isPreviewLoading = $state(true);
 	let clearDataOpen = $state(false);
+	let draftSaveFailed = $state(false);
 	let starToastOpen = $state(false);
 	let starPromptSeen = true;
 	let loaded = false;
@@ -74,7 +75,7 @@
 
 	$effect(() => {
 		const snapshot = $state.snapshot(report);
-		if (loaded) saveReport(window.localStorage, snapshot);
+		if (loaded) draftSaveFailed = !saveReport(window.localStorage, snapshot);
 	});
 
 	function changeKind(kind: ReportKind) {
@@ -139,6 +140,7 @@
 		compileError = null;
 		starToastOpen = false;
 		starPromptSeen = false;
+		draftSaveFailed = false;
 		// Saving resumes with the next edit, not with the reset itself.
 		queueMicrotask(() => (loaded = true));
 		if (failed.length) {
@@ -165,6 +167,13 @@
 	/>
 
 	<main class="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:min-h-0 lg:flex-1 lg:px-8">
+		{#if draftSaveFailed}
+			<p role="alert" class="mb-4 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+				Your draft could not be saved in this browser (storage may be full or blocked), so changes will be lost on
+				reload. You can keep editing, and downloading the PDF or Typst source still works as a backup. This warning
+				clears once saving works again.
+			</p>
+		{/if}
 		<div class="grid grid-cols-1 gap-6 lg:h-full lg:min-h-0 lg:grid-cols-2">
 			<div class="max-h-[calc(100vh-10rem)] overflow-auto rounded-lg bg-white p-6 shadow lg:h-full lg:max-h-none">
 				<TabBar {tabs} bind:activeTab />

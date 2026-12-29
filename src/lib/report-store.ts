@@ -12,10 +12,14 @@ export function loadReport(storage: Pick<Storage, 'getItem'> | undefined): Proje
 	}
 }
 
-export function saveReport(storage: Pick<Storage, 'setItem'> | undefined, report: ProjectReport): void {
+export function saveReport(storage: Pick<Storage, 'setItem'> | undefined, report: ProjectReport): boolean {
 	try {
-		storage?.setItem(REPORT_STORAGE_KEY, JSON.stringify(report));
+		if (!storage) return false;
+		storage.setItem(REPORT_STORAGE_KEY, JSON.stringify(report));
+		return true;
 	} catch {
-		// Storage may be blocked or full; the editor keeps working for this page load.
+		// Storage may be blocked or full; the editor keeps working for this page load,
+		// but the caller needs to know the draft was not saved.
+		return false;
 	}
 }
