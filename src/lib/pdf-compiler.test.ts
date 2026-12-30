@@ -1,11 +1,5 @@
-import { _resolveAssets } from '@myriaddreamin/typst.ts/dist/esm/options.init.mjs';
 import { expect, it } from 'vitest';
-import { fontAssets, pageInfoFromSvg } from './pdf-compiler';
-
-it('hosts every font typst.ts loads by default', () => {
-	const hosted = Object.keys(import.meta.glob('/static/fonts/*.{otf,ttf}')).map((path) => path.replace('/static', ''));
-	expect(_resolveAssets(fontAssets).sort()).toEqual(hosted.sort());
-});
+import { pageInfoFromSvg } from './pdf-compiler';
 
 it('reads each page size from the rendered SVG', () => {
 	const svg =

@@ -14,7 +14,7 @@ stored in the browser and Typst compiles the finished PDF locally.
 - Editable, reorderable, and removable report sections
 - Paragraph and simple bullet-list formatting
 - Editorial, classic, and minimal document styles with a custom accent color
-- Live paginated preview with zoom and fullscreen, plus a Typst code view
+- Live paginated preview with zoom and fullscreen, plus a Typst code view with copy feedback and manual copy instructions if clipboard access fails
 - PDF and Typst downloads preserve accented letters and non-Latin scripts in filenames.
 - Browser-local autosave with a delete-saved-data control
 
@@ -32,6 +32,10 @@ keys, database, or server process are required.
 
 The fonts in `static/fonts/` are unmodified copies from typst-assets v0.13.1,
 under the licenses in [static/fonts/LICENSE.txt](static/fonts/LICENSE.txt).
+
+Fonts download only when a report needs them. After changing the fonts or
+typst.ts, regenerate `src/lib/font-info.json` with
+`npx vitest --run -u src/lib/pdf-compiler.wasm.test.ts`.
 
 ## Verification
 

@@ -20,19 +20,18 @@
 	<a {href} target="_blank" rel="noopener noreferrer" class="footer-link {linkClass}">{label}</a>
 {/snippet}
 
+{#snippet middot()}
+	<span aria-hidden="true" class="text-gray-300">&middot;</span>
+{/snippet}
+
 {#if !$footerStore}
 	<footer class="mt-auto border-t border-gray-200 bg-white">
 		<div
-			class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 text-[11px] leading-snug text-gray-500 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:px-8 lg:py-2"
+			class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 text-[11px] leading-snug text-gray-500 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-6 lg:px-8 lg:py-1"
 		>
-			<p class="max-w-2xl">
-				Your report is saved in this browser and the PDF is built on this device. Nothing you write is uploaded.
-			</p>
-
-			<div
-				class="flex flex-col gap-1.5 border-t border-gray-100 pt-3 lg:shrink-0 lg:items-center lg:border-t-0 lg:border-l lg:border-gray-200 lg:pt-0 lg:pl-6 lg:text-center [&_a]:whitespace-nowrap"
-			>
-				<p class="flex flex-wrap items-center gap-x-2 gap-y-1 lg:justify-center">
+			<!-- Each middot sits inside the item before it, so a wrapped line never starts with one. -->
+			<p class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+				<span class="flex items-center gap-x-1.5 whitespace-nowrap">
 					<span class="font-medium text-gray-700">&copy; {new Date().getFullYear()} ProjectSmith</span>
 					<span
 						class="rounded-full border border-gray-200 bg-gray-50 px-2 py-px font-mono text-[10px] leading-normal text-gray-600"
@@ -40,17 +39,26 @@
 						<span class="sr-only">Version:</span>
 						{__APP_VERSION__}
 					</span>
-				</p>
-				<p class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 lg:justify-center">
-					<span>by {@render external('https://asternberg.xyz', 'Austin Sternberg')}</span>
-					<span aria-hidden="true" class="text-gray-300">&middot;</span>
-					<span>Built with {@render external('https://typst.app', 'Typst')}</span>
-				</p>
+					{@render middot()}
+				</span>
+				<span class="whitespace-nowrap">
+					by {@render external('https://asternberg.xyz', 'Austin Sternberg')}
+					{@render middot()}
+				</span>
+				<span class="whitespace-nowrap">
+					Built with {@render external('https://typst.app', 'Typst')}
+					{@render middot()}
+				</span>
+				<span>
+					Your report is saved in this browser and the PDF is built on this device. Nothing you write is uploaded.
+				</span>
+			</p>
+			<div class="flex shrink-0 flex-wrap items-center gap-2">
 				<a
 					href="https://github.com/YoyoJesus/ProjectSmith"
 					target="_blank"
 					rel="noopener noreferrer"
-					class="footer-link inline-flex items-center gap-1.5 self-start rounded-full border border-blue-200 px-2.5 py-1 font-medium text-blue-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 lg:self-center"
+					class="footer-link inline-flex items-center gap-1.5 rounded-full border border-blue-200 px-2.5 py-1 font-medium text-blue-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
 				>
 					<svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="currentColor" class="size-3.5 shrink-0">
 						<path
@@ -60,24 +68,25 @@
 					</svg>
 					Contribute on GitHub
 				</a>
-			</div>
-			<button
-				type="button"
-				class="inline-flex shrink-0 items-center gap-1 self-end rounded-full border border-gray-200 bg-white px-2.5 py-1 text-[11px] font-medium text-gray-600 hover:border-gray-300 hover:bg-gray-50 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 lg:self-center"
-				onclick={hide}
-			>
-				<svg
-					aria-hidden="true"
-					focusable="false"
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					class="size-3 shrink-0"
+				<!-- The important utilities override the global button padding and radius in app.css. -->
+				<button
+					type="button"
+					class="inline-flex shrink-0 items-center gap-1 rounded-full! border border-gray-200 bg-white px-2.5! py-1! text-[11px] font-medium text-gray-600 hover:border-gray-300 hover:bg-gray-50 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+					onclick={hide}
 				>
-					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-				</svg>
-				Hide footer
-			</button>
+					<svg
+						aria-hidden="true"
+						focusable="false"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						class="size-3 shrink-0"
+					>
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+					</svg>
+					Hide footer
+				</button>
+			</div>
 		</div>
 	</footer>
 {/if}
