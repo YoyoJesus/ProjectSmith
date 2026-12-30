@@ -56,6 +56,10 @@ root, and use the detected SvelteKit settings. After the initial deployment,
 attach `project.toolsmith.online` in the Vercel project settings and configure
 the DNS record Vercel provides.
 
+`vercel.json` sets the Vercel build command, which compresses the WebAssembly files
+in `static/` with `scripts/compress-wasm.js` before `vite build`, and serves them
+with `Content-Encoding: br`. Local builds leave them uncompressed.
+
 ## Contributing
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request, and follow the
