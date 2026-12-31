@@ -5,6 +5,7 @@
 
 	let {
 		showCode = $bindable(),
+		ready,
 		isCompiling,
 		canDownload,
 		compileError,
@@ -13,6 +14,7 @@
 		onClearData,
 	}: {
 		showCode: boolean;
+		ready: boolean;
 		isCompiling: boolean;
 		canDownload: boolean;
 		compileError: string | null;
@@ -110,8 +112,15 @@
 <header class="relative z-30 bg-white shadow-sm">
 	<div class="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
 		<div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-			<h1 class="text-xl font-bold text-gray-900 lg:text-2xl">ProjectSmith</h1>
-			<div class="relative ml-auto flex items-center gap-2 max-sm:w-full max-sm:flex-wrap">
+			<div>
+				<p class="text-sm font-semibold text-gray-600">ProjectSmith</p>
+				<h1 class="text-xl font-bold text-gray-900 lg:text-2xl">Free project report generator</h1>
+				<nav aria-label="ProjectSmith information" class="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-blue-700">
+					<a href="#report-guide" class="underline underline-offset-2">How it works</a>
+					<a href="https://www.toolsmith.online/" class="underline underline-offset-2">More free tools</a>
+				</nav>
+			</div>
+			<div class="relative ml-auto flex items-center gap-2 max-sm:w-full max-sm:flex-wrap" inert={!ready}>
 				<div class="flex rounded-md bg-gray-200 p-0.5" role="group" aria-label="Right panel view">
 					<button
 						class="segment text-sm {showCode
