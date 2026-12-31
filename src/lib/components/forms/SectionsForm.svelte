@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { tick } from 'svelte';
 	import { MAX_SECTIONS, removeReportSection, type ProjectReport } from '$lib/report';
-	import MoveControls from '../MoveControls.svelte';
+	import { EntryCard } from 'smithui';
 
 	let { report = $bindable() }: { report: ProjectReport } = $props();
 	const uid = $props.id();
@@ -40,27 +40,14 @@
 		Leave a blank line between paragraphs. Start a line with <code>-</code> to make a bullet.
 	</p>
 	{#each report.sections as section, index (section.id)}
-		<section class="editor-card" aria-label={`Section ${index + 1}: ${section.title || 'Untitled'}`}>
-			<div class="flex flex-wrap items-center justify-between gap-2">
-				<span class="rounded-full bg-white px-2 py-0.5 text-xs font-semibold text-gray-500 ring-1 ring-gray-200"
-					>#{index + 1}</span
-				>
-				<div class="flex items-center gap-2">
-					<MoveControls
-						{index}
-						count={report.sections.length}
-						label={`section ${index + 1}`}
-						onMove={(direction) => moveSection(index, direction)}
-					/>
-					<button
-						type="button"
-						class="editor-action-danger"
-						aria-label={`Remove section ${index + 1}`}
-						disabled={report.sections.length === 1}
-						onclick={() => removeSection(index)}>Remove</button
-					>
-				</div>
-			</div>
+		<EntryCard
+			{index}
+			count={report.sections.length}
+			label={`section ${index + 1}`}
+			removable={report.sections.length > 1}
+			onMove={(direction) => moveSection(index, direction)}
+			onRemove={() => removeSection(index)}
+		>
 			<div>
 				<label for={`${uid}-title-${section.id}`}>Title</label>
 				<input id={`${uid}-title-${section.id}`} bind:value={section.title} maxlength="120" />
@@ -69,7 +56,7 @@
 				<label for={`${uid}-content-${section.id}`}>Content</label>
 				<textarea id={`${uid}-content-${section.id}`} bind:value={section.content} rows="7" maxlength="8000"></textarea>
 			</div>
-		</section>
+		</EntryCard>
 	{/each}
 	{#if report.sections.length >= MAX_SECTIONS}
 		<p class="text-xs text-gray-500">Reports can have up to {MAX_SECTIONS} sections.</p>
