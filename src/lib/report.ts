@@ -59,6 +59,13 @@ export function makeSections(kind: ReportKind): ReportSection[] {
 	}));
 }
 
+/** Remove one section and return the neighboring section where editing can continue. */
+export function removeReportSection(sections: ReportSection[], index: number): ReportSection | undefined {
+	if (sections.length <= 1 || !Number.isInteger(index) || index < 0 || index >= sections.length) return;
+	sections.splice(index, 1);
+	return sections[Math.min(index, sections.length - 1)];
+}
+
 /** True when the sections are still the untouched defaults for this kind of report. */
 export function sectionsAreTemplate(sections: ReportSection[], kind: ReportKind): boolean {
 	const template = makeSections(kind);

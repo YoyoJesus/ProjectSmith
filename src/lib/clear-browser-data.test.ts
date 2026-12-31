@@ -1,11 +1,13 @@
 import { expect, it } from 'vitest';
-import { OWNED_LOCAL_STORAGE_KEYS, removeOwnedStorageKeys } from './clear-browser-data';
+import { removeOwnedStorageKeys } from 'smithui';
+import { OWNED_LOCAL_STORAGE_KEYS } from './storage-keys';
 import { REPORT_STORAGE_KEY } from './report-store';
 
 it('removes only owned keys and reports keys that survive removal', () => {
 	const map = new Map([
 		[REPORT_STORAGE_KEY, '{}'],
 		['footerCollapsed', 'true'],
+		['starPromptShown', 'true'],
 		['unrelated', 'keep'],
 	]);
 	const storage = {
@@ -18,4 +20,5 @@ it('removes only owned keys and reports keys that survive removal', () => {
 	expect(result.failed).toEqual(['footerCollapsed']);
 	expect(map.get('unrelated')).toBe('keep');
 	expect(map.has(REPORT_STORAGE_KEY)).toBe(false);
+	expect(map.has('starPromptShown')).toBe(false);
 });

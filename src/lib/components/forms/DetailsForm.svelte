@@ -31,19 +31,14 @@
 		<p class="editor-subheading" aria-hidden="true">Report type</p>
 		<div class="flex flex-col gap-2">
 			{#each kinds as kind (kind.id)}
-				<label
-					class="flex cursor-pointer items-start gap-3 rounded-lg border bg-white p-3 transition-colors has-focus-visible:ring-2 has-focus-visible:ring-blue-500 {report.reportKind ===
-					kind.id
-						? 'border-blue-300 bg-blue-50'
-						: 'border-gray-200 hover:bg-gray-100'}"
-				>
+				<label class="editor-choice">
 					<input
 						type="radio"
 						name={`${uid}-kind`}
 						value={kind.id}
 						checked={report.reportKind === kind.id}
 						onchange={() => chooseKind(kind.id)}
-						class="mt-0.5 accent-blue-600"
+						class="mt-0.5"
 					/>
 					<span>
 						<span class="block text-sm font-medium text-gray-800">{kind.label}</span>

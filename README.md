@@ -2,8 +2,7 @@
 
 Create polished project report PDFs without fighting with document formatting.
 
-ProjectSmith is a privacy-first member of the Toolsmith suite, intended for
-`project.toolsmith.online`. It runs entirely in the browser: report drafts are
+Use [ProjectSmith](https://project.toolsmith.online/) online. It runs entirely in the browser: report drafts are
 stored in the browser and Typst compiles the finished PDF locally.
 
 ## Features
@@ -14,8 +13,8 @@ stored in the browser and Typst compiles the finished PDF locally.
 - Editable, reorderable, and removable report sections
 - Paragraph and simple bullet-list formatting
 - Editorial, classic, and minimal document styles with a custom accent color
-- Live paginated preview with zoom and fullscreen, plus a Typst code view
-- PDF and Typst source downloads
+- Live paginated preview with zoom and fullscreen, plus a Typst code view with copy feedback and manual copy instructions if clipboard access fails
+- PDF and Typst downloads preserve accented letters and non-Latin scripts in filenames.
 - Browser-local autosave with a delete-saved-data control
 
 ## Development
@@ -55,6 +54,10 @@ For Vercel, import this repository, keep the repository root as the project
 root, and use the detected SvelteKit settings. After the initial deployment,
 attach `project.toolsmith.online` in the Vercel project settings and configure
 the DNS record Vercel provides.
+
+`vercel.json` sets the Vercel build command, which compresses the WebAssembly files
+in `static/` with `scripts/compress-wasm.js` before `vite build`, and serves them
+with `Content-Encoding: br`. Local builds leave them uncompressed.
 
 ## Contributing
 
