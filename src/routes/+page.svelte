@@ -5,6 +5,7 @@
 	import PageMetadata from '$lib/components/PageMetadata.svelte';
 	import ReportGuide from '$lib/components/ReportGuide.svelte';
 	import ClearDataModal from '$lib/components/ClearDataModal.svelte';
+	import MobileWarning from '$lib/components/MobileWarning.svelte';
 	import PreviewPanel from '$lib/components/PreviewPanel.svelte';
 	import StarToast from '$lib/components/StarToast.svelte';
 	import TabBar from '$lib/components/TabBar.svelte';
@@ -166,6 +167,8 @@
 <svelte:head>
 	{@html `<script type="application/ld+json">${JSON.stringify(application).replaceAll('<', '\\u003c')}</script>`}
 </svelte:head>
+
+<MobileWarning />
 
 <!-- On desktop the panels fill the first viewport and scroll independently above the guide. -->
 <div class="flex min-h-screen flex-col bg-gray-100 lg:h-screen lg:overflow-hidden">

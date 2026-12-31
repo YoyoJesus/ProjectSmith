@@ -24,6 +24,9 @@
 					Each report type starts with a different outline. Typst handles the layout while you write, and the paginated
 					preview shows how the PDF will look. ProjectSmith compiles the report on your device.
 				</p>
+				<a href="/student-project-report/" class="mt-3 inline-block text-blue-700 underline underline-offset-2">
+					Student project report guide and example
+				</a>
 			</div>
 		</div>
 		<div class="rounded-lg bg-white p-6 shadow sm:p-8">
