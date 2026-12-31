@@ -28,8 +28,10 @@ it('renders one descriptive heading, a guide, and a Toolsmith link outside the f
 	const { body } = render(HomePage);
 	expect(body.match(/<h1\b/g)).toHaveLength(1);
 	expect(body).toContain('Free project report generator</h1>');
+	expect(body).toContain('id="report-editor"');
 	expect(body).toContain('id="report-guide"');
 	expect(body).toContain('src="/sample-project-report.webp"');
+	expect(body).toContain('href="/sample-project-report.webp"');
 	expect(body).toContain('Frequently asked questions');
 	expect(body.split('</header>')[0]).toMatch(/href="https:\/\/www\.toolsmith\.online\/"[^>]*>More free tools<\/a>/);
 });
