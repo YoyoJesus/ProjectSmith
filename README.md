@@ -2,8 +2,7 @@
 
 Create polished project report PDFs without fighting with document formatting.
 
-ProjectSmith is a privacy-first member of the Toolsmith suite, intended for
-`project.toolsmith.online`. It runs entirely in the browser: report drafts are
+Use [ProjectSmith](https://project.toolsmith.online/) online. It runs entirely in the browser: report drafts are
 stored in the browser and Typst compiles the finished PDF locally.
 
 ## Features

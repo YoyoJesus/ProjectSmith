@@ -2,6 +2,8 @@
 	import { onMount } from 'svelte';
 	import AppHeader from '$lib/components/AppHeader.svelte';
 	import AppFooter from '$lib/components/AppFooter.svelte';
+	import PageMetadata from '$lib/components/PageMetadata.svelte';
+	import ReportGuide from '$lib/components/ReportGuide.svelte';
 	import ClearDataModal from '$lib/components/ClearDataModal.svelte';
 	import PreviewPanel from '$lib/components/PreviewPanel.svelte';
 	import StarToast from '$lib/components/StarToast.svelte';
@@ -20,6 +22,23 @@
 	import { hasSeenStarPrompt, markStarPromptSeen } from '$lib/star-prompt';
 	import { createReport, makeSections, sectionsAreTemplate, type ProjectReport, type ReportKind } from '$lib/report';
 	import { generateTypst, summaryLabel } from '$lib/typst-generator';
+
+	const title = 'Project Report Generator, Free PDF | ProjectSmith';
+	const description =
+		'Create a final, progress, or student project report with a live preview. Download a free PDF or Typst source. Your draft stays in your browser.';
+	const url = 'https://project.toolsmith.online/';
+	const application = {
+		'@context': 'https://schema.org',
+		'@type': 'WebApplication',
+		name: 'ProjectSmith',
+		url,
+		description,
+		applicationCategory: 'BusinessApplication',
+		operatingSystem: 'Any',
+		browserRequirements: 'Requires JavaScript and WebAssembly',
+		isAccessibleForFree: true,
+		offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+	};
 
 	let report = $state<ProjectReport>(createReport());
 	let activeTab = $state('details');
@@ -142,14 +161,17 @@
 	}
 </script>
 
-<!--
-	Locked to the viewport from lg up so the page itself never scrolls: main takes
-	the leftover space and the two panels scroll inside it. Below lg the panels stack,
-	so the page scrolls normally there.
--->
-<div class="flex min-h-screen flex-col bg-gray-100 lg:h-screen lg:overflow-hidden" inert={!ready}>
+<PageMetadata {title} {description} {url} />
+
+<svelte:head>
+	{@html `<script type="application/ld+json">${JSON.stringify(application).replaceAll('<', '\\u003c')}</script>`}
+</svelte:head>
+
+<!-- On desktop the panels fill the first viewport and scroll independently above the guide. -->
+<div class="flex min-h-screen flex-col bg-gray-100 lg:h-screen lg:overflow-hidden">
 	<AppHeader
 		bind:showCode
+		{ready}
 		{isCompiling}
 		canDownload={true}
 		{compileError}
@@ -158,7 +180,11 @@
 		onClearData={() => (clearDataOpen = true)}
 	/>
 
-	<main class="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:min-h-0 lg:flex-1 lg:px-8">
+	<main
+		id="report-editor"
+		class="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:min-h-0 lg:flex-1 lg:px-8"
+		inert={!ready}
+	>
 		<div class="grid grid-cols-1 gap-6 lg:h-full lg:min-h-0 lg:grid-cols-2">
 			<div class="max-h-[calc(100vh-10rem)] overflow-auto rounded-lg bg-white p-6 shadow lg:h-full lg:max-h-none">
 				<TabBar {tabs} bind:activeTab />
@@ -182,3 +208,5 @@
 	<ClearDataModal bind:open={clearDataOpen} onConfirm={clearBrowserData} />
 	<StarToast bind:open={starToastOpen} />
 </div>
+
+<ReportGuide />
